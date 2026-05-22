@@ -1,0 +1,67 @@
+# HFRC-DiffIDS backbone adapted to IIoT malicious-flow detection.
+
+train:
+  epochs: 20
+  batch_size: 64
+  lr: 1.0e-3
+  valid_epoch_interval: 5
+  is_lr_decay: true
+
+diffusion:
+  layers: 4
+  channels: 64
+  nheads: 8
+  diffusion_embedding_dim: 128
+  beta_start: 0.0001
+  beta_end: 0.01
+  num_steps: 1000
+  schedule: "linear"
+  is_adp: true
+  proj_t: 16
+  is_cross_t: true
+  is_cross_s: true
+
+model:
+  is_unconditional: 0
+  timeemb: 128
+  featureemb: 16
+  target_strategy: "random"
+  use_guide: true
+  mask_sensor: []
+
+condition:
+  setting: "A_E_U_full"
+  use_A: true
+  use_E: true
+  use_U: true
+
+data:
+  dataset: "iot23"
+  input_csv: "/Users/lijing/Desktop/论文实验/IOT-23/iot_23_datasets_small.tar.gz"
+  cache_dir: "./data/iiot_cache"
+  max_rows: 120000
+  max_windows: 12000
+  window_size: 8
+  stride: 4
+  window_mode: "ratio_composed"
+  train_window_ratios:
+    normal: 1.0
+    all_attack: 0.0
+    mixed: 0.0
+  eval_window_ratios:
+    normal: 0.3
+    all_attack: 0.6
+    mixed: 0.1
+  attack_flows_per_window: [1, 2]
+  val_ratio: 0.2
+  test_ratio: 0.2
+  normal_label_values: ["Benign", "BENIGN", "benign"]
+  include_discrete: true
+
+score:
+  t_small: 200
+  t_big: 400
+  guide_w: 1.0
+  threshold_metric: "f1"
+  min_recall: 0.0
+  main_method: "guided"

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="980" viewBox="0 0 1700 980">
+  <defs>
+    <style>
+      .title { font: 700 34px Arial, Helvetica, sans-serif; fill: #172033; }
+      .subtitle { font: 400 18px Arial, Helvetica, sans-serif; fill: #526070; }
+      .panel-title { font: 700 20px Arial, Helvetica, sans-serif; fill: #1f2937; }
+      .box-title { font: 700 18px Arial, Helvetica, sans-serif; fill: #172033; }
+      .box-text { font: 400 15px Arial, Helvetica, sans-serif; fill: #374151; }
+      .small-text { font: 400 13px Arial, Helvetica, sans-serif; fill: #4b5563; }
+      .tiny-text { font: 400 12px Arial, Helvetica, sans-serif; fill: #64748b; }
+      .module { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 14; }
+      .panel { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; rx: 18; }
+      .input { fill: #e8f3ff; stroke: #2f6fab; stroke-width: 2; rx: 12; }
+      .condition { fill: #ecfdf3; stroke: #238b56; stroke-width: 2; rx: 12; }
+      .diffusion { fill: #fff7ed; stroke: #c56a1a; stroke-width: 2; rx: 12; }
+      .core { fill: #f5f0ff; stroke: #7157b8; stroke-width: 2; rx: 12; }
+      .score { fill: #fff1f2; stroke: #be3a4a; stroke-width: 2; rx: 12; }
+      .arrow { stroke: #334155; stroke-width: 2.3; fill: none; marker-end: url(#arrow); }
+      .arrow-soft { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow-soft); }
+      .arrow-dashed { stroke: #64748b; stroke-width: 2; fill: none; stroke-dasharray: 7 7; marker-end: url(#arrow-soft); }
+      .skip { stroke: #be3a4a; stroke-width: 2.4; fill: none; marker-end: url(#arrow-red); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-soft" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#be3a4a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1700" height="980" fill="#ffffff"/>
+
+  <text x="70" y="62" class="title">HFRC-DiffIDS Conditional Diffusion Network</text>
+  <text x="70" y="94" class="subtitle">Heterogeneous flow relational context conditioning for malicious flow detection: conditional denoising + anomaly scoring</text>
+
+  <!-- Left input panel -->
+  <rect x="55" y="135" width="330" height="690" class="panel"/>
+  <text x="82" y="172" class="panel-title">Input and Conditioning</text>
+
+  <rect x="86" y="210" width="268" height="92" class="input"/>
+  <text x="112" y="242" class="box-title">Flow window x</text>
+  <text x="112" y="269" class="box-text">B x 8 flows x L features</text>
+
+  <rect x="86" y="338" width="268" height="92" class="diffusion"/>
+  <text x="112" y="370" class="box-title">Forward diffusion</text>
+  <text x="112" y="397" class="box-text">sample t and add noise</text>
+  <text x="112" y="418" class="small-text">x_t = sqrt(alpha_t)x + sqrt(1-alpha_t)epsilon</text>
+
+  <rect x="86" y="466" width="268" height="92" class="condition"/>
+  <text x="112" y="498" class="box-title">A/E/U condition</text>
+  <text x="112" y="525" class="box-text">guide coeffs from traffic context</text>
+
+  <rect x="86" y="594" width="268" height="92" class="input"/>
+  <text x="112" y="626" class="box-title">Side information</text>
+  <text x="112" y="653" class="box-text">time embedding + flow-position embedding</text>
+
+  <rect x="86" y="722" width="268" height="68" class="diffusion"/>
+  <text x="112" y="753" class="box-title">Diffusion step t</text>
+  <text x="112" y="777" class="box-text">sinusoidal embedding</text>
+
+  <!-- Guidance construct -->
+  <rect x="450" y="135" width="435" height="270" class="panel"/>
+  <text x="480" y="172" class="panel-title">GuidanceConstruct Module</text>
+
+  <rect x="486" y="210" width="165" height="66" class="condition"/>
+  <text x="512" y="239" class="box-title">Guide input</text>
+  <text x="512" y="262" class="small-text">A/E/U coeffs</text>
+
+  <rect x="696" y="202" width="150" height="82" class="core"/>
+  <text x="718" y="231" class="box-title">1x1 Conv</text>
+  <text x="718" y="255" class="small-text">to 64 channels</text>
+
+  <rect x="486" y="316" width="112" height="52" class="module"/>
+  <text x="505" y="348" class="box-text">AdaptiveGCN</text>
+
+  <rect x="620" y="316" width="124" height="52" class="module"/>
+  <text x="644" y="348" class="box-text">Spatial Attn</text>
+
+  <rect x="766" y="316" width="120" height="52" class="module"/>
+  <text x="787" y="348" class="box-text">Temporal Attn</text>
+
+  <rect x="616" y="384" width="150" height="58" class="module"/>
+  <text x="651" y="415" class="box-text">FFN + Norm</text>
+
+  <path d="M651 243 L696 243" class="arrow"/>
+  <path d="M771 284 L542 316" class="arrow-soft"/>
+  <path d="M771 284 L682 316" class="arrow-soft"/>
+  <path d="M771 284 L826 316" class="arrow-soft"/>
+  <path d="M542 368 L650 384" class="arrow-soft"/>
+  <path d="M682 368 L682 384" class="arrow-soft"/>
+  <path d="M826 368 L731 384" class="arrow-soft"/>
+
+  <!-- Noisy branch and projection -->
+  <rect x="450" y="475" width="190" height="92" class="diffusion"/>
+  <text x="487" y="508" class="box-title">Noisy target</text>
+  <text x="497" y="535" class="box-text">x_t at step t</text>
+
+  <rect x="695" y="475" width="190" height="92" class="core"/>
+  <text x="730" y="508" class="box-title">Input projection</text>
+  <text x="738" y="535" class="box-text">1x1 Conv, 64 ch</text>
+
+  <path d="M354 384 C405 384 405 521 450 521" class="arrow"/>
+  <path d="M640 521 L695 521" class="arrow"/>
+
+  <!-- Noise estimation module -->
+  <rect x="950" y="135" width="530" height="690" class="panel"/>
+  <text x="980" y="172" class="panel-title">Noise Estimation Module</text>
+  <text x="980" y="198" class="small-text">4 stacked NoiseProject residual blocks</text>
+
+  <rect x="990" y="232" width="455" height="510" class="core"/>
+  <text x="1018" y="265" class="box-title">NoiseProject Block x 4</text>
+
+  <rect x="1028" y="296" width="180" height="58" class="diffusion"/>
+  <text x="1050" y="329" class="box-text">Inject diffusion embedding</text>
+
+  <rect x="1242" y="296" width="160" height="58" class="input"/>
+  <text x="1280" y="329" class="box-text">Side info injection</text>
+
+  <rect x="1028" y="388" width="160" height="72" class="module"/>
+  <text x="1061" y="417" class="box-title">TemporalLearning</text>
+  <text x="1060" y="441" class="small-text">multi-head attention</text>
+
+  <rect x="1242" y="388" width="160" height="72" class="module"/>
+  <text x="1278" y="417" class="box-title">SpatialLearning</text>
+  <text x="1269" y="441" class="small-text">GCN + spatial attn</text>
+
+  <rect x="1028" y="494" width="160" height="72" class="module"/>
+  <text x="1065" y="523" class="box-title">Gated unit</text>
+  <text x="1047" y="547" class="small-text">sigmoid gate x tanh filter</text>
+
+  <rect x="1242" y="494" width="160" height="72" class="module"/>
+  <text x="1281" y="523" class="box-title">Residual / Skip</text>
+  <text x="1297" y="547" class="small-text">block output</text>
+
+  <rect x="1045" y="620" width="340" height="82" class="module"/>
+  <text x="1090" y="651" class="box-title">SpatialLearning detail</text>
+  <text x="1090" y="678" class="box-text">AdaptiveGCN + Attn_spa + FFN + Norm</text>
+
+  <path d="M1118 354 L1118 388" class="arrow-soft"/>
+  <path d="M1188 424 L1242 424" class="arrow-soft"/>
+  <path d="M1322 354 L1322 388" class="arrow-soft"/>
+  <path d="M1322 460 C1322 482 1108 472 1108 494" class="arrow-soft"/>
+  <path d="M1188 530 L1242 530" class="arrow-soft"/>
+  <path d="M1322 566 C1322 594 1215 594 1215 620" class="arrow-soft"/>
+
+  <path d="M885 521 C920 521 920 486 950 486" class="arrow"/>
+  <path d="M766 413 C905 413 900 360 1028 425" class="arrow-dashed"/>
+  <path d="M354 640 C740 640 735 325 1242 325" class="arrow-dashed"/>
+  <path d="M354 756 C740 756 735 325 1028 325" class="arrow-dashed"/>
+
+  <!-- Output -->
+  <rect x="1525" y="240" width="130" height="84" class="module"/>
+  <text x="1545" y="274" class="box-title">Skip</text>
+  <text x="1543" y="299" class="box-text">aggregation</text>
+
+  <rect x="1525" y="390" width="130" height="84" class="core"/>
+  <text x="1545" y="423" class="box-title">Output</text>
+  <text x="1541" y="448" class="box-text">1x1 Conv</text>
+
+  <rect x="1510" y="540" width="160" height="88" class="diffusion"/>
+  <text x="1532" y="573" class="box-title">Predicted noise</text>
+  <text x="1552" y="601" class="box-text">epsilon_theta</text>
+
+  <rect x="1490" y="700" width="190" height="102" class="score"/>
+  <text x="1514" y="733" class="box-title">Anomaly scores</text>
+  <text x="1526" y="760" class="box-text">small / big / guided</text>
+  <text x="1526" y="783" class="small-text">one-step denoising error</text>
+
+  <path d="M1445 530 C1490 530 1482 282 1525 282" class="skip"/>
+  <path d="M1590 324 L1590 390" class="arrow"/>
+  <path d="M1590 474 L1590 540" class="arrow"/>
+  <path d="M1590 628 L1590 700" class="arrow"/>
+
+  <!-- Bottom notes -->
+  <rect x="55" y="865" width="760" height="72" class="input"/>
+  <text x="82" y="897" class="box-title">Training objective</text>
+  <text x="257" y="897" class="box-text">learn epsilon_theta by MSE on normal flow windows</text>
+  <text x="82" y="923" class="small-text">The network is a denoising diffusion model, not a direct classifier.</text>
+
+  <rect x="885" y="865" width="595" height="72" class="score"/>
+  <text x="914" y="897" class="box-title">Inference</text>
+  <text x="1010" y="897" class="box-text">derive malicious-flow scores from denoising reconstruction residuals</text>
+  <text x="914" y="923" class="small-text">AUE is injected as conditional guidance; removing AUE means zeroed/disabled guide components.</text>
+</svg>

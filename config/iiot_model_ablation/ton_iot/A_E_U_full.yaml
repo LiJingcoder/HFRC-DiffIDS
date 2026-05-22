@@ -1,0 +1,94 @@
+train:
+  epochs: 60
+  batch_size: 32
+  lr: 0.0005
+  valid_epoch_interval: 5
+  is_lr_decay: true
+  early_stop_patience: 2
+  early_stop_min_delta: 0.0001
+  early_stop_min_epoch: 15
+  metric_stop:
+    enabled: true
+    metric: val_accuracy
+    check_epochs:
+    - 15
+    - 20
+    - 25
+    - 30
+    - 40
+    min_accuracy_by_epoch:
+      15: 0.84
+      20: 0.87
+      25: 0.89
+      30: 0.9
+      40: 0.91
+diffusion:
+  layers: 3
+  channels: 256
+  nheads: 8
+  diffusion_embedding_dim: 128
+  beta_start: 0.0001
+  beta_end: 0.01
+  num_steps: 1000
+  schedule: linear
+  is_adp: true
+  proj_t: 16
+  is_cross_t: true
+  is_cross_s: true
+  adj_file: iiot
+model:
+  is_unconditional: 0
+  timeemb: 128
+  featureemb: 32
+  target_strategy: random
+  use_guide: true
+  mask_sensor: []
+condition:
+  setting: A_E_U_full
+  use_A: true
+  use_E: true
+  use_U: true
+data:
+  dataset: ton_iot
+  input_csv: /Users/lijing/Desktop/论文实验/TON-IoT/total.csv
+  max_rows: 120000
+  balanced_label_col: label
+  rows_per_label: 60000
+  normal_label_values:
+  - 0
+  - N
+  - Normal
+  - BENIGN
+  - Benign
+  cache_dir: /Users/lijing/Desktop/论文实验/HFRC-DiffIDS/data/iiot_cache_ton_channels_stage2
+  window_size: 12
+  stride: 6
+  window_mode: ratio_composed
+  max_windows: 12000
+  train_window_ratios:
+    normal: 1.0
+    all_attack: 0.0
+    mixed: 0.0
+  eval_window_ratios:
+    normal: 0.3
+    all_attack: 0.6
+    mixed: 0.1
+  attack_flows_per_window:
+  - 1
+  - 2
+  val_ratio: 0.2
+  test_ratio: 0.2
+  include_discrete: true
+score:
+  t_small: 25
+  t_big: 100
+  guide_w: 4.0
+  threshold_metric: accuracy
+  min_recall: 0.0
+  main_method: guided
+  aggregation: mean
+  topk: 5
+  normalization: none
+seed: 42
+eval:
+  batch_size: 96
